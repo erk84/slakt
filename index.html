@@ -11,8 +11,8 @@ html,body{margin:0;height:100%;background:#0e1f1b;overflow:hidden}
 body{display:grid;place-items:center;font:16px system-ui,sans-serif;
 background:radial-gradient(120% 90% at 50% 38%,#1c3d34 0%,#12281f 52%,#0a1613 100%)}
 .bg{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none}
-.bg svg{width:min(70vmin,560px);height:auto;transform:translateY(-12vmin);fill:none;stroke:#6fd0b8;stroke-width:.45;stroke-linecap:round;stroke-linejoin:round;opacity:.16}
-#gate{position:relative;display:none;width:min(300px,calc(100vw - 48px));margin-top:44vmin}
+.bg svg{width:min(70vmin,560px);height:auto;transform:translateY(max(-12vmin,-9vh));fill:none;stroke:#6fd0b8;stroke-width:.45;stroke-linecap:round;stroke-linejoin:round;opacity:.16}
+#gate{position:relative;display:none;width:min(300px,calc(100vw - 48px));margin-top:max(44vmin,33vh)}
 #gate.show{display:block}
 .fld{display:flex;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:999px;
 backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:border-color .2s,box-shadow .2s}
@@ -59,7 +59,7 @@ async function decryptContent(encrypted, passwordRaw) {
 (function(){"use strict";
 var KEY='slakt-key',payload=null,gate=document.getElementById('gate'),fld=document.getElementById('fld'),
 form=gate,input=document.getElementById('password'),submit=document.getElementById('submit');
-async function getP(){if(payload===null){var r=await fetch('app.enc?v=202612221306');if(!r.ok)throw new Error('app.enc '+r.status);payload=await r.text();}return payload;}
+async function getP(){if(payload===null){var r=await fetch('app.enc?v=202612221310');if(!r.ok)throw new Error('app.enc '+r.status);payload=await r.text();}return payload;}
 function show(html){document.open();document.write(html);document.close();}
 function remember(p){try{localStorage.setItem(KEY,p)}catch(e){}}
 function stored(){try{return localStorage.getItem(KEY)}catch(e){return null}}
