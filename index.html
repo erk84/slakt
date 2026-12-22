@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0e1f1b">
+<title>Släkten</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%2312281f%22/%3E%3Cg%20transform%3D%22translate%283.6%203.6%29%20scale%28.7%29%22%20fill%3D%22none%22%20stroke%3D%22%236fd0b8%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%229%22%20y%3D%223%22%20width%3D%226%22%20height%3D%225%22%20rx%3D%221%22/%3E%3Crect%20x%3D%223%22%20y%3D%2216%22%20width%3D%226%22%20height%3D%225%22%20rx%3D%221%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2216%22%20width%3D%226%22%20height%3D%225%22%20rx%3D%221%22/%3E%3Cpath%20d%3D%22M12%208v4M6%2016v-4h12v4%22/%3E%3C/g%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0e1f1b;overflow:hidden}
+body{display:grid;place-items:center;font:16px system-ui,sans-serif;
+background:radial-gradient(120% 90% at 50% 38%,#1c3d34 0%,#12281f 52%,#0a1613 100%)}
+.bg{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none}
+.bg svg{width:min(70vmin,560px);height:auto;transform:translateY(-12vmin);fill:none;stroke:#6fd0b8;stroke-width:.45;stroke-linecap:round;stroke-linejoin:round;opacity:.16}
+#gate{position:relative;display:none;width:min(300px,calc(100vw - 48px));margin-top:44vmin}
+#gate.show{display:block}
+.fld{display:flex;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:999px;
+backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:border-color .2s,box-shadow .2s}
+.fld:focus-within{border-color:#6fd0b8;box-shadow:0 0 0 4px rgba(111,208,184,.16)}
+.fld.fel{border-color:#e07a6b;animation:skaka .35s}
+input{flex:1;min-width:0;background:none;border:0;outline:0;color:#eaf3ef;font:inherit;font-size:17px;letter-spacing:.14em;padding:14px 4px 14px 22px}
+button{flex:none;width:44px;height:44px;margin:3px;border:0;border-radius:50%;background:#6fd0b8;color:#0e1f1b;cursor:pointer;display:grid;place-items:center}
+button:disabled{opacity:.55}button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hidden-user{position:absolute;opacity:0;pointer-events:none;height:0;width:0}
+@keyframes skaka{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+</style></head><body>
+<div class="bg" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg></div>
+<form id="gate" autocomplete="on"><div class="fld" id="fld">
+<input class="hidden-user" type="text" name="username" value="slakt" autocomplete="username" tabindex="-1" aria-hidden="true">
+<input type="password" id="password" name="password" aria-label="Lösenord" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false">
+<button type="submit" id="submit" aria-label="Öppna"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></form>
+<script>
+
+async function decryptContent(encrypted, passwordRaw) {
+  const PREFIX = 'enc:v1:gcm:';
+  if (!window.crypto || !window.crypto.subtle) throw new Error('Kryptomotorn saknas: sidan måste läsas över https.');
+  const password = (passwordRaw ?? '').replace(/[\u200B-\u200D\uFEFF]/g, '').replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').normalize('NFKC');
+  const raw = (encrypted || '').trim();
+  const body = raw.startsWith(PREFIX) ? raw.slice(PREFIX.length) : raw;
+  let s = body.replace(/[\r\n\s]/g, '').replace(/-/g, '+').replace(/_/g, '/');
+  while (s.length % 4) s += '=';
+  const bin = atob(s);
+  const payload = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) payload[i] = bin.charCodeAt(i);
+  if (payload.length < 44) return null;
+  const salt = payload.slice(0, 16), iv = payload.slice(16, 28), ctTag = payload.slice(28);
+  try {
+    const baseKey = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), { name: 'PBKDF2' }, false, ['deriveKey']);
+    const aesKey = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 200000, hash: { name: 'SHA-256' } }, baseKey, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv, tagLength: 128 }, aesKey, ctTag);
+    return new TextDecoder('utf-8').decode(new Uint8Array(plain));
+  } catch (e) { return null; }
+}
+
+(function(){"use strict";
+var KEY='slakt-key',payload=null,gate=document.getElementById('gate'),fld=document.getElementById('fld'),
+form=gate,input=document.getElementById('password'),submit=document.getElementById('submit');
+async function getP(){if(payload===null){var r=await fetch('app.enc?v=202612221139');if(!r.ok)throw new Error('app.enc '+r.status);payload=await r.text();}return payload;}
+function show(html){document.open();document.write(html);document.close();}
+function remember(p){try{localStorage.setItem(KEY,p)}catch(e){}}
+function stored(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+function ask(){gate.classList.add('show');input.focus();}
+function fel(){submit.disabled=false;fld.classList.remove('fel');void fld.offsetWidth;fld.classList.add('fel');input.select();}
+form.addEventListener('submit',async function(e){e.preventDefault();var p=input.value.trim();if(!p)return;
+submit.disabled=true;var html=null;
+try{html=await decryptContent(await getP(),p)}catch(err){}
+if(html){window.__MEDIA_PASSWORD=p;remember(p);show(html);return}
+fel();});
+(async function(){var s=stored();if(s){try{var h=await decryptContent(await getP(),s);if(h){window.__MEDIA_PASSWORD=s;show(h);return}}catch(e){}}ask();})();
+})();
+</script></body></html>
