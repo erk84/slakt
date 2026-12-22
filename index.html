@@ -57,7 +57,7 @@ async function decryptContent(encrypted, passwordRaw) {
 (function(){"use strict";
 var KEY='slakt-key',payload=null,gate=document.getElementById('gate'),fld=document.getElementById('fld'),
 form=gate,input=document.getElementById('password'),submit=document.getElementById('submit');
-async function getP(){if(payload===null){var r=await fetch('app.enc?v=202612221155');if(!r.ok)throw new Error('app.enc '+r.status);payload=await r.text();}return payload;}
+async function getP(){if(payload===null){var r=await fetch('app.enc?v=202612221210');if(!r.ok)throw new Error('app.enc '+r.status);payload=await r.text();}return payload;}
 function show(html){document.open();document.write(html);document.close();}
 function remember(p){try{localStorage.setItem(KEY,p)}catch(e){}}
 function stored(){try{return localStorage.getItem(KEY)}catch(e){return null}}
