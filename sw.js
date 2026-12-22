@@ -1,8 +1,8 @@
 // Offline-läget i den publicerade kopian. publicera_slakt.py fyller i listorna och skriver filen som sw.js.
 // Appen, datan och biblioteken sparas i webbläsaren (fortfarande krypterade). Bilder sparas inte: utan nät visas en platshållare.
 const FILER = {
-"index.html?v=202612222319": "",
-"app.enc?v=202612222319": "899da976eeee5ef21d8bb9f54509b89f7b11dea1f0e217d97aa6b62d68c47914",
+"index.html?v=202612222332": "",
+"app.enc?v=202612222332": "a6c28124859097173ec72986076b6156c8934d4b6bddc2f98af094e17676b29b",
 "data/000.enc?h=aa66f0f95b0f": "aa66f0f95b0f00f06dd3ecdf19c428fe25ce06e2e0bd21edf8aaf1829a7732aa",
 "data/001.enc?h=04caef9d79a4": "04caef9d79a4b6c1c05efee24630a4020f22492f6e9b8c2386e0722297426d2e",
 "data/002.enc?h=71e41463549d": "71e41463549d2dfd1a0ee8f184f1145ad0a6e919e2f0040e8cb5d19dbe79f641",
@@ -60,7 +60,12 @@ const FILER = {
 "data/054.enc?h=068661f2db41": "068661f2db41216b766f0d7f8a80f75cb9c6c16e0c4f071ff0644483bd153411",
 "data/055.enc?h=b1cad14623fd": "b1cad14623fd12cfcecd332b4236d9d627b4ec46cb2d5e441e6e9ead43018392",
 "data/056.enc?h=da4556c294f6": "da4556c294f695b528497b1b0d9e282208898c33dc7e4adca833997cbf9f440d",
-"start/hero.jpg": "e0800be21037c91c4f3c5eeec1032f08bb61c5a863f6be7873a3278b1f3d2a3f"
+"start/hero.jpg?h=e0800be21037": "e0800be21037c91c4f3c5eeec1032f08bb61c5a863f6be7873a3278b1f3d2a3f",
+"logga.svg?h=8c536890beac": "8c536890beac56a1e36793e3e368792de3d91a8f8288ea2ab53e882bed82eff0",
+"apple-touch-icon.png?h=51981351c318": "51981351c3183ae3c6f6c8d79037c6a9a4683d7bede822d39d7b09dc4324cf5e",
+"ikon-192.png?h=513c2d99ac86": "513c2d99ac868f82af87ca0db8db991d7838f706842852fba03eb1243d2ad879",
+"ikon-512.png?h=155a4920cf38": "155a4920cf38415cc8029844d49608a5183f193b25f80ce70235de7741dd9a8e",
+"manifest.webmanifest?h=36817b9f0c69": "36817b9f0c6961835ddca3ecca4a8599e3707815f19cc6817c5e3bd9b9477939"
 };      // adress -> SHA-256 för innehållet ('' = kontrolleras inte)
 const EXTERNA = [
 "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css",

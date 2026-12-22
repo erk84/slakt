@@ -4,15 +4,18 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0e1f1b">
 <title>Släkten</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%2312281f%22/%3E%3Cg%20transform%3D%22translate%283.6%203.6%29%20scale%28.7%29%22%20fill%3D%22none%22%20stroke%3D%22%236fd0b8%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%229%22%20y%3D%223%22%20width%3D%226%22%20height%3D%225%22%20rx%3D%221%22/%3E%3Crect%20x%3D%223%22%20y%3D%2216%22%20width%3D%226%22%20height%3D%225%22%20rx%3D%221%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2216%22%20width%3D%226%22%20height%3D%225%22%20rx%3D%221%22/%3E%3Cpath%20d%3D%22M12%208v4M6%2016v-4h12v4%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="logga.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Släkten">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#0e1f1b;overflow:hidden}
 body{display:grid;place-items:center;font:16px system-ui,sans-serif;
 background:radial-gradient(120% 90% at 50% 38%,#1c3d34 0%,#12281f 52%,#0a1613 100%)}
 .bg{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none}
-.bg svg{width:min(70vmin,560px);height:auto;transform:translateY(max(-12vmin,-9vh));fill:none;stroke:#6fd0b8;stroke-width:.45;stroke-linecap:round;stroke-linejoin:round;opacity:.16}
-#gate{position:relative;display:none;width:min(300px,calc(100vw - 48px));margin-top:max(44vmin,33vh)}
+.bg img{width:min(38vmin,190px);height:auto;transform:translateY(-62%);border-radius:22%;box-shadow:0 0 0 1px rgba(111,208,184,.14),0 24px 60px rgba(0,0,0,.45)}
+#gate{position:relative;display:none;width:min(300px,calc(100vw - 48px));margin-top:min(26vmin,150px)}
 #gate.show{display:block}
 .fld{display:flex;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:999px;
 backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:border-color .2s,box-shadow .2s}
@@ -26,7 +29,7 @@ label{display:block;margin:0 0 9px 22px;color:rgba(234,243,239,.62);font-size:12
 .hidden-user{position:fixed;left:-300px;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
 @keyframes skaka{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 </style></head><body>
-<div class="bg" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg></div>
+<div class="bg" aria-hidden="true"><img src="logga.svg" alt=""></div>
 <form id="gate" autocomplete="on">
 <input class="hidden-user" type="text" name="username" value="slakt" autocomplete="username" tabindex="-1" aria-hidden="true" readonly>
 <label for="password">Password</label>
@@ -59,7 +62,7 @@ async function decryptContent(encrypted, passwordRaw) {
 (function(){"use strict";
 var KEY='slakt-key',payload=null,gate=document.getElementById('gate'),fld=document.getElementById('fld'),
 form=gate,input=document.getElementById('password'),submit=document.getElementById('submit');
-async function getP(){if(payload===null){var r=await fetch('app.enc?v=202612222319');if(!r.ok)throw new Error('app.enc '+r.status);payload=await r.text();}return payload;}
+async function getP(){if(payload===null){var r=await fetch('app.enc?v=202612222332');if(!r.ok)throw new Error('app.enc '+r.status);payload=await r.text();}return payload;}
 function show(html){document.open();document.write(html);document.close();}
 function remember(p){try{localStorage.setItem(KEY,p)}catch(e){}}
 function stored(){try{return localStorage.getItem(KEY)}catch(e){return null}}
