@@ -1,10 +1,10 @@
 // Offline-läget i den publicerade kopian. publicera_slakt.py fyller i listorna och skriver filen som sw.js.
 // Appen, datan och biblioteken sparas i webbläsaren (fortfarande krypterade). Bilder sparas inte: utan nät visas en platshållare.
 const FILER = {
-"index.html?v=202612312204": "",
-"app.enc?v=202612312204": "b1bbe6b78d0b266a079af6eb59f10260eaf8c0a674ab2e6d366bd9b03a870d76",
-"data/000.enc?h=07368d10d510": "07368d10d510269a346a6029ca221982313d2981d1697a0ea498580647901415",
-"data/001.enc?h=75e4d137216b": "75e4d137216b3a5fad10419769f4622b90b7e790733001c6d03c657e855058e3",
+"index.html?v=202612312315": "",
+"app.enc?v=202612312315": "f17c8b46be5155fbc36185d71bdb7ebd14f92032b7e930660b0c6abc87522f38",
+"data/000.enc?h=3f4daefb4fb7": "3f4daefb4fb73546a8e7d23d59f846ee5ed4145d9068476329694045bb510468",
+"data/001.enc?h=b0298d2aad19": "b0298d2aad19e87f8475ac1ee4d09f6f1f0c9c6defa85e7afea0fac73aab2da8",
 "data/002.enc?h=5bd4ebaade5b": "5bd4ebaade5bbc2c7091d05eb71ab4df46fc70c20406b4b15072e7a05af14b41",
 "data/003.enc?h=9ece7f3dc774": "9ece7f3dc7745cc3356c4a2f36386c5f2fedf2b9b9df58b919f665b7f596cb33",
 "data/004.enc?h=07c2457b7361": "07c2457b73616c06df462269642e8172eb06f11453f8d1f173cd587ee13453b6",
@@ -12,7 +12,7 @@ const FILER = {
 "data/006.enc?h=f29e61ce49b7": "f29e61ce49b7aaa98549cd3354aaaf3bd364024cd686d46391574122d07d8ec4",
 "data/007.enc?h=7ea89883e252": "7ea89883e252ccb7a1a54a6702289335d61053c1610bef74e1fb85488be43896",
 "data/008.enc?h=7e3b1b0b010c": "7e3b1b0b010cc344610d5bbb34918941d7443f5a3d2c01bfeff125f7f1ab36f4",
-"data/009.enc?h=3a37fb926260": "3a37fb92626039259d189f461769346ac6fa752921a916a0c1e02d6134b4615e",
+"data/009.enc?h=e6152d1bbf8f": "e6152d1bbf8f46db4dc8b97ba234b994748a5452e59e5b1b29e8ef08b680f046",
 "data/010.enc?h=803ab1335b60": "803ab1335b6067f33525c0dcec0e2ba267acf6bb90bfef6507083f73217f14bd",
 "data/011.enc?h=7f4a782e6e2b": "7f4a782e6e2b0c808cef37b1a22a0e754934da2eccbc613724c8a5d25173f861",
 "data/012.enc?h=b4cd787a9562": "b4cd787a95623dd05c644fc11e4377f28a49578da21ae0ed3957b2f67c5ee7fd",
